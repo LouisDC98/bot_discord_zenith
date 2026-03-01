@@ -5,12 +5,14 @@ export function launchCron(client) {
 
     cron.schedule('0 12 * * *', async () => {
         let messageText = await dailyEvent()
+        if (!messageText) return
         const channel = client.channels.cache.find(channel => channel.name === "prog-quotidienne")
         channel.send(messageText)
     });
 
-    cron.schedule('0 12 * * 7', async () => {
+    cron.schedule('* * * * *', async () => {
         let messageText = await weeklyEvent()
+        if (!messageText) return
         const channel = client.channels.cache.find(channel => channel.name === "prog-hebdo")
         channel.send(messageText)
     });
@@ -18,7 +20,7 @@ export function launchCron(client) {
 
 export async function dailyEvent() {
     let event = await getEvent(true)
-    if (event !== null) {
+    if (event) {
         let sanitizeEvent = format(event, true)
         if (sanitizeEvent.length === 0) {
             return;
@@ -29,7 +31,7 @@ export async function dailyEvent() {
 
 export async function weeklyEvent() {
     let event = await getEvent()
-    if (event !== null) {
+    if (event) {
         let sanitizeEvent = format(event)
         if (sanitizeEvent.length === 0) {
             return;
