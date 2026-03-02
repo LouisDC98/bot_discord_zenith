@@ -26,7 +26,7 @@ export function getEvent(isDaily) {
         let today = dayjs().format('YYYY-MM-DD')
         date = [today, today]
         //mode dégradé, l'appel API est remplacé par des donéees en brute
-        request = getBrutDatas2(date[0], date[1])
+        request = getBrutDatas(date[0], date[1])
         // request = 'https://data.toulouse-metropole.fr/api/v2/catalog/datasets/agenda-des-manifestations-culturelles-so-toulouse/records?where=lieu_nom%3D%22ZENITH%20TOULOUSE%20METROPOLE%22%20AND%20date_debut%3C%3D%22' + date[0] + '%22%20AND%20date_fin%3E%3D%22' + date[1] + '%22&order_by=date_debut%20asc&limit=100&offset=0&refine=&timezone=UTC'
     } else {
         let startWeek = dayjs().startOf("week").add(7, 'day').format('YYYY-MM-DD')

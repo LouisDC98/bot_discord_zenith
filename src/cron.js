@@ -10,7 +10,7 @@ export function launchCron(client) {
         channel.send(messageText)
     });
 
-    cron.schedule('* * * * *', async () => {
+    cron.schedule('0 12 * * 7', async () => {
         let messageText = await weeklyEvent()
         if (!messageText) return
         const channel = client.channels.cache.find(channel => channel.name === "prog-hebdo")
